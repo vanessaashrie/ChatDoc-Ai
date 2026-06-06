@@ -1,13 +1,11 @@
 const admin = require("firebase-admin");
-const path = require("path");
-
-const serviceAccount = require(path.resolve(
-  __dirname,
-  "../secrets/firebase-admin.json"  // __dirname is src/config, so ../ goes to src/
-));
 
 admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount),
+  credential: admin.credential.cert({
+    projectId: process.env.FIREBASE_PROJECT_ID,
+    clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+    privateKey: process.env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, "\n"),
+  }),
 });
 
 const db = admin.firestore();
