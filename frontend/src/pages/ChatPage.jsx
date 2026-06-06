@@ -25,7 +25,7 @@ export default function ChatPage({ documentId, fileName, onReset }) {
     setLoading(true);
 
     try {
-      const res = await axios.post("http://localhost:5000/api/chat", {
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/chat`, {
         question,
         documentId,
       });
